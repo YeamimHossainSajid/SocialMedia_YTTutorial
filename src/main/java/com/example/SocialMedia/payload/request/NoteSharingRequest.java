@@ -9,4 +9,5 @@ import lombok.*;
 public class NoteSharingRequest {
     private String title;
     private String content;
+    private Long authorId;
 }

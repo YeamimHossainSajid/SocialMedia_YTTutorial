@@ -1,8 +1,10 @@
 package com.example.SocialMedia.service;
 
+import com.example.SocialMedia.entity.Author;
 import com.example.SocialMedia.entity.NoteSharing;
 import com.example.SocialMedia.payload.request.NoteSharingRequest;
 import com.example.SocialMedia.payload.response.NoteSharingResponse;
+import com.example.SocialMedia.repository.AuthorRepository;
 import com.example.SocialMedia.repository.NoteSharingRepository;
 import org.aspectj.weaver.ast.Not;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,19 +18,22 @@ import java.util.Set;
 public class NoteSharingService {
     @Autowired
    private NoteSharingRepository noteSharingRepository;
+    @Autowired
+    private AuthorRepository authorRepository;
 
     public String create(NoteSharingRequest noteSharingRequest) {
         NoteSharing noteSharing=convertToRequest(noteSharingRequest);
+       Author author= authorRepository.findById(noteSharingRequest.getAuthorId()).get();
         noteSharingRepository.save(noteSharing);
         return "note sharing saved successfully";
     }
 
     public NoteSharing convertToRequest(NoteSharingRequest noteSharingRequest) {
         NoteSharing noteSharing=new NoteSharing();
+        Author author= authorRepository.findById(noteSharingRequest.getAuthorId()).get();
         noteSharing.setTitle(noteSharingRequest.getTitle());
         noteSharing.setContent(noteSharingRequest.getContent());
-
-
+        noteSharing.setAuthor(author);
         return noteSharing;
     }
 
