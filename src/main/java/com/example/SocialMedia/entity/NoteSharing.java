@@ -22,7 +22,4 @@ public class NoteSharing {
 
     private String title;
     private String content;
-    private String author;
-    private String authorEmail;
-    private String authorPassword;
 }
